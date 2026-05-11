@@ -1,0 +1,6 @@
+# requirements.txt
+# These are the Python packages this project needs.
+# Install them all at once with: pip install -r requirements.txt
+
+# Flask - the web framework that runs our server and handles HTTP routes
+flask==3.0.3

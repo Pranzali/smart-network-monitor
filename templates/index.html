@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Smart Network Monitor</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- TOP HEADER BAR -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <circle cx="14" cy="14" r="12" stroke="#00d4aa" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+                <circle cx="14" cy="14" r="7" stroke="#00d4aa" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.7"/>
+                <circle cx="14" cy="14" r="2.5" fill="#00d4aa"/>
+                <line x1="14" y1="14" x2="24" y2="6" stroke="#00d4aa" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+            </svg>
+            <span>NetMonitor</span>
+        </div>
+        <div class="header-meta">
+            <span class="live-badge">&#9679; LIVE</span>
+            <span id="last-updated">Connecting...</span>
+        </div>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+    <!-- Summary stat cards at the top -->
+    <section class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Total Devices</div>
+            <div class="stat-number" id="stat-total">-</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-label">Online</div>
+            <div class="stat-number" id="stat-up">-</div>
+        </div>
+        <div class="stat-card red">
+            <div class="stat-label">Offline</div>
+            <div class="stat-number" id="stat-down">-</div>
+        </div>
+        <div class="stat-card blue">
+            <div class="stat-label">Avg Latency</div>
+            <div class="stat-number" id="stat-latency">-</div>
+        </div>
+    </section>
+
+    <!-- Alert banner - hidden by default, shows when a device goes down -->
+    <div id="alert-banner" class="alert-banner hidden">
+        <span class="alert-icon">&#9888;</span>
+        <span id="alert-message">Device alert</span>
+    </div>
+
+    <!-- DEVICE STATUS TABLE -->
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Device Status</h2>
+            <button class="refresh-btn" onclick="fetchStatus()">&#8635; Refresh</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="device-table">
+                <thead>
+                    <tr>
+                        <th>Device</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                        <th>Latency</th>
+                        <th>Last Checked</th>
+                    </tr>
+                </thead>
+                <tbody id="device-tbody">
+                    <tr><td colspan="5" class="loading-row">Loading devices...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- RECENT ACTIVITY LOG -->
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Recent Activity Log</h2>
+            <span class="log-note">Last 20 entries</span>
+        </div>
+        <div class="log-container" id="log-container">
+            <p class="loading-row">Loading logs...</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    Smart Network Monitor &middot; Built with Python + Flask &middot; Auto-refreshes every 10s
+</footer>
+
+<script src="/static/js/dashboard.js"></script>
+
+</body>
+</html>
